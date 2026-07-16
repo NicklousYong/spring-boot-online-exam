@@ -10,6 +10,8 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
+import lsgwr.exam.entity.QuestionTag;
+
 import java.util.Date;
 import java.util.List;
 
@@ -75,6 +77,18 @@ public class QuestionVo {
      */
     @JsonProperty("options")
     private List<QuestionOptionVo> questionOptionVoList;
+
+    /**
+     * 知识点标签列表
+     */
+    @JsonProperty("tags")
+    private List<QuestionTag> questionTagList;
+
+    /**
+     * 知识点标签ID列表，用于创建/更新时传入
+     */
+    @JsonProperty("tagIds")
+    private List<Integer> tagIds;
 
 
     /**

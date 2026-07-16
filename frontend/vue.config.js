@@ -41,7 +41,7 @@ module.exports = {
       .set('@views', resolve('src/views'))
       .set('@layout', resolve('src/layout'))
       .set('@static', resolve('src/static'))
-      .set('jquery', resolve('node_modules/jquery/src/jquery'))
+      .set('jQuery', 'jquery')
 
     const svgRule = config.module.rule('svg')
     svgRule.uses.clear()
@@ -93,7 +93,15 @@ module.exports = {
   devServer: {
     // development server port 8000
     port: 8000,
-    proxy: 'http://localhost:9527'
+    proxy: {
+      '/api': {
+        target: 'http://localhost:9527',
+        ws: false,
+        changeOrigin: true,
+        timeout: 300000,
+        proxyTimeout: 300000
+      }
+    }
   },
 
   // disable source map in production

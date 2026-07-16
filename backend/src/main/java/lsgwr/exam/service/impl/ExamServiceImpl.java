@@ -11,6 +11,7 @@ import cn.hutool.core.util.StrUtil;
 import lsgwr.exam.entity.*;
 import lsgwr.exam.enums.QuestionEnum;
 import lsgwr.exam.service.ExamService;
+import lsgwr.exam.service.QuestionTagService;
 import lsgwr.exam.repository.*;
 import lsgwr.exam.vo.*;
 import org.springframework.beans.BeanUtils;
@@ -39,7 +40,9 @@ public class ExamServiceImpl implements ExamService {
 
     private final QuestionOptionRepository questionOptionRepository;
 
-    public ExamServiceImpl(QuestionRepository questionRepository, UserRepository userRepository, QuestionLevelRepository questionLevelRepository, QuestionTypeRepository questionTypeRepository, QuestionCategoryRepository questionCategoryRepository, QuestionOptionRepository questionOptionRepository, ExamRepository examRepository, ExamRecordRepository examRecordRepository) {
+    private final QuestionTagService questionTagService;
+
+    public ExamServiceImpl(QuestionRepository questionRepository, UserRepository userRepository, QuestionLevelRepository questionLevelRepository, QuestionTypeRepository questionTypeRepository, QuestionCategoryRepository questionCategoryRepository, QuestionOptionRepository questionOptionRepository, ExamRepository examRepository, ExamRecordRepository examRecordRepository, QuestionTagService questionTagService) {
         this.questionRepository = questionRepository;
         this.userRepository = userRepository;
         this.questionLevelRepository = questionLevelRepository;
@@ -48,6 +51,7 @@ public class ExamServiceImpl implements ExamService {
         this.questionOptionRepository = questionOptionRepository;
         this.examRepository = examRepository;
         this.examRecordRepository = examRecordRepository;
+        this.questionTagService = questionTagService;
     }
 
     @Override
@@ -131,6 +135,10 @@ public class ExamServiceImpl implements ExamService {
 
         // 设置题目的所有选项
         questionVo.setQuestionOptionVoList(optionVoList);
+
+        // 设置题目的知识点标签
+        questionVo.setQuestionTagList(questionTagService.findByQuestionId(question.getQuestionId()));
+
         return questionVo;
     }
 
@@ -166,6 +174,9 @@ public class ExamServiceImpl implements ExamService {
 
         // 2.更新所有的option
         questionOptionRepository.saveAll(questionOptionList);
+
+        // 3.更新题目的知识点标签
+        questionTagService.updateQuestionTags(questionVo.getQuestionId(), questionVo.getTagIds());
 
         // 返回更新后的问题，方便前端局部刷新
         return getQuestionVo(question);
@@ -218,6 +229,9 @@ public class ExamServiceImpl implements ExamService {
         question.setUpdateTime(new Date());
         // 保存问题到数据库
         questionRepository.save(question);
+
+        // 设置题目的知识点标签
+        questionTagService.updateQuestionTags(question.getQuestionId(), questionCreateVo.getTagIds());
     }
 
     @Override

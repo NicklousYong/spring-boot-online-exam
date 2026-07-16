@@ -56,9 +56,26 @@ export const asyncRouterMap = [
           {
             path: '/list/question-table-list',
             name: 'QuestionTableListWrapper',
-            hideChildrenInMenu: true, // 强制显示 MenuItem 而不是 SubMenu
+            hideChildrenInMenu: true,
             component: () => import('../views/list/QuestionTableList'),
             meta: { title: '问题列表', keepAlive: true, permission: ['question-admin'] }
+          }
+        ]
+      },
+      {
+        path: '/tag-admin',
+        name: 'tag-admin',
+        redirect: '/list/question-tag-manage',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '知识点标签', keepAlive: true, icon: 'tags', permission: ['question-admin'] },
+        children: [
+          {
+            path: '/list/question-tag-manage',
+            name: 'QuestionTagManage',
+            hideChildrenInMenu: true,
+            component: () => import('../views/list/QuestionTagManage'),
+            meta: { title: '知识点标签管理', keepAlive: true, permission: ['question-admin'] }
           }
         ]
       },
@@ -93,6 +110,70 @@ export const asyncRouterMap = [
             name: 'ExamRecordList',
             component: () => import('../views/list/ExamRecordList'),
             meta: { title: '我参与过的考试列表', keepAlive: true, permission: ['exam-record-list'] }
+          }
+        ]
+      },
+      {
+        path: '/wrong-question',
+        name: 'wrong-question',
+        redirect: '/list/wrong-question-book',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '错题本', keepAlive: true, icon: 'form', permission: ['exam-record-list'] },
+        children: [
+          {
+            path: '/list/wrong-question-book',
+            name: 'WrongQuestionBook',
+            component: () => import('../views/list/WrongQuestionBook'),
+            meta: { title: '错题本', keepAlive: true, permission: ['exam-record-list'] }
+          }
+        ]
+      },
+      {
+        path: '/ai-chat',
+        name: 'ai-chat',
+        redirect: '/list/ai-chat',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: 'AI学习助手', keepAlive: true, icon: 'robot', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/ai-chat',
+            name: 'AIChat',
+            component: () => import('../views/list/AIChat'),
+            meta: { title: 'AI学习助手', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/knowledge',
+        name: 'knowledge',
+        redirect: '/list/knowledge',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '考公知识库', keepAlive: true, icon: 'book', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/knowledge',
+            name: 'KnowledgeBase',
+            component: () => import('../views/list/KnowledgeBase'),
+            meta: { title: '考公知识库', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/mindmap',
+        name: 'mindmap',
+        redirect: '/list/mindmap',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '思维导图', keepAlive: true, icon: 'branches', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/mindmap',
+            name: 'MindMapPage',
+            component: () => import('../views/list/MindMapPage'),
+            meta: { title: '思维导图', keepAlive: true, permission: ['dashboard'] }
           }
         ]
       },

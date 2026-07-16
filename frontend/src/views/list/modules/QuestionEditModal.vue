@@ -46,6 +46,18 @@
         </ul>
         <h3><b>解析：</b></h3>
         <div id="summernote-question-desc-edit" />
+        <h3><b>知识点标签：</b></h3>
+        <a-select
+          mode="multiple"
+          :value="selectedTagIds"
+          placeholder="请选择知识点标签"
+          style="width: 100%"
+          @change="handleTagChange"
+        >
+          <a-select-option v-for="tag in tagList" :key="tag.id" :value="tag.id">
+            {{ tag.name }}
+          </a-select-option>
+        </a-select>
       </a-form>
     </a-spin>
     <template slot="footer">
@@ -59,6 +71,7 @@
 import '../../../plugins/summernote'
 import $ from 'jquery'
 import { questionUpdate } from '../../../api/exam'
+import { getTagListByCategory } from '../../../api/tag'
 
 export default {
   // 问题查看的弹出框，用于查看问题/修改问题
@@ -82,7 +95,9 @@ export default {
         lineHeight: '30px'
       },
       name: '',
-      desc: ''
+      desc: '',
+      tagList: [],
+      selectedTagIds: []
     }
   },
 
@@ -127,23 +142,37 @@ export default {
       return $('#' + divId).summernote('code', content)
     },
     edit (record) {
-      this.name = record.name // 题干
-      this.desc = record.description // 解析
-      // 把当前的记录赋值到data中的变量
+      this.name = record.name
+      this.desc = record.description
       this.question = record
-      // 上来先把之前的清理干净
       this.answerOptionId = ''
       this.answerOptionIds = []
       this.visible = true
-      // 单选题的处理情况,设置默认值
       for (let i = 0; i < this.question.options.length; i++) {
         if (this.question.options[i].answer === true) {
-          // 设置单选题或者判断题答案
           this.answerOptionId = this.question.options[i].id
-          // 设置多选题的答案
           this.answerOptionIds.push(this.question.options[i].id)
         }
       }
+      this.loadTags(record)
+    },
+    loadTags (record) {
+      this.selectedTagIds = []
+      if (record.tags && record.tags.length > 0) {
+        this.selectedTagIds = record.tags.map(t => t.id)
+      }
+      if (record.categoryId) {
+        getTagListByCategory(record.categoryId).then(res => {
+          if (res.code === 0) {
+            this.tagList = res.data || []
+          }
+        })
+      } else {
+        this.tagList = []
+      }
+    },
+    handleTagChange (values) {
+      this.selectedTagIds = values
     },
 
     handleCancel () {
@@ -200,8 +229,8 @@ export default {
       const that = this
       that.question.name = that.getSummernoteContent('summernote-question-name-edit')
       that.question.description = that.getSummernoteContent('summernote-question-desc-edit')
+      that.question.tagIds = that.selectedTagIds
       console.log(that.question)
-      // 把data中的question属性提交到后端，待写完后端接口
       questionUpdate(that.question).then(res => {
         // 成功就跳转到结果页面
         console.log(res)

@@ -57,4 +57,10 @@ public class QuestionCreateVo {
      */
     @JsonProperty("options")
     private List<QuestionOptionCreateVo> questionOptionCreateVoList;
+
+    /**
+     * 知识点标签ID列表
+     */
+    @JsonProperty("tags")
+    private List<Integer> tagIds;
 }
