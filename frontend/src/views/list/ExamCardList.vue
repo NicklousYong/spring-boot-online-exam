@@ -5,9 +5,10 @@
       :dataSource="dataSource"
     >
       <a-list-item slot="renderItem" slot-scope="item">
-        <a-card :hoverable="true" @click="joinExam(item.id)">
+        <a-card :hoverable="true" @click="joinExam(item.id)" class="exam-card">
+          <div class="card-gradient-bar"></div>
           <a-card-meta>
-            <div style="margin-bottom: 3px" slot="title">{{ item.title }}</div>
+            <div style="margin-bottom: 3px; font-weight: 600; font-size: 16px;" slot="title">{{ item.title }}</div>
             <a-avatar class="card-avatar" slot="avatar" :src="item.avatar | imgSrcFilter" size="large" />
             <div class="meta-content" slot="description">{{ item.content }}</div>
           </a-card-meta>
@@ -65,53 +66,28 @@ export default {
 </script>
 
 <style lang="less" scoped>
-  .card-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 48px;
+.card-list { padding: 4px; }
+.exam-card { position: relative; overflow: hidden; }
+.card-gradient-bar {
+  position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--gradient-primary, linear-gradient(135deg, #667eea, #764ba2));
+}
+.card-avatar {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex; align-items: center; justify-content: center;
+}
+.meta-content {
+  overflow: hidden; text-overflow: ellipsis;
+  display: -webkit-box; height: 60px;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  color: var(--text-secondary, #64748b);
+}
+.ant-card-actions {
+  background: transparent;
+  li { text-align: center; color: var(--text-secondary, #64748b); width: 50%;
+    &:not(:last-child) { border-right: 1px solid var(--border-color, #e8e8e8); }
+    a { color: var(--text-secondary, #64748b); &:hover { color: var(--primary, #6366f1); } }
   }
-
-  .ant-card-actions {
-    background: #f7f9fa;
-
-    li {
-      float: left;
-      text-align: center;
-      margin: 12px 0;
-      color: rgba(0, 0, 0, 0.45);
-      width: 50%;
-
-      &:not(:last-child) {
-        border-right: 1px solid #e8e8e8;
-      }
-
-      a {
-        color: rgba(0, 0, 0, .45);
-        line-height: 22px;
-        display: inline-block;
-        width: 100%;
-
-        &:hover {
-          color: #1890ff;
-        }
-      }
-    }
-  }
-
-  .new-btn {
-    background-color: #fff;
-    border-radius: 2px;
-    width: 100%;
-    height: 188px;
-  }
-
-  .meta-content {
-    position: relative;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    height: 64px;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-  }
+}
 </style>

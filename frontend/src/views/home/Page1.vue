@@ -1,7 +1,7 @@
 <template>
   <div class="home-page page1">
     <div class="home-page-wrapper" id="page1-wrapper">
-      <div class="page1-bg" style="transform: translate(0px, 200.953px);">Feature</div>
+      <div class="page1-bg">Feature</div>
       <h2>What can <span>Online System</span> do for you </h2>
       <div class="title-line-wrapper page1-line"></div>
       <list :data-source="features" />
@@ -13,46 +13,46 @@
 import List from './List'
 const featuresCN = [
   {
-    title: '优雅美观',
-    content: '基于 Ant Design 体系精心设计',
+    title: '智能组卷',
+    content: '基于算法智能组卷，支持随机与策略组卷模式',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/VriUmzNjDnjoFoFFZvuh.svg',
-    color: '#13C2C2',
-    shadowColor: 'rgba(19,194,194,.12)'
+    color: '#667eea',
+    shadowColor: 'rgba(102,126,234,.12)'
   },
   {
-    title: '常见设计模式',
-    content: '提炼自中后台应用的典型页面和场景',
+    title: '在线考试',
+    content: '实时监考防作弊，支持多种题型自动判分',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/smwQOoxCjXVbNAKMqvWk.svg',
-    color: '#2F54EB',
-    shadowColor: 'rgba(47,84,235,.12)'
+    color: '#764ba2',
+    shadowColor: 'rgba(118,75,162,.12)'
   },
   {
-    title: '最新技术栈',
-    content: '使用 Vue/vuex/antd 等前端前沿技术开发',
+    title: '数据分析',
+    content: '多维度考试数据分析，可视化成绩报表',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/hBbIHzUsSbSxrhoRFYzi.svg',
-    color: '#F5222D',
+    color: '#f5222d',
     shadowColor: 'rgba(245,34,45,.12)'
   },
   {
-    title: '响应式',
-    content: '针对不同屏幕大小设计',
+    title: '题库管理',
+    content: '海量题库分类管理，支持批量导入导出',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/BISfzKcCNCYFmTYcUygW.svg',
-    color: '#1AC44D',
-    shadowColor: 'rgba(26,196,77,.12)'
+    color: '#13c2c2',
+    shadowColor: 'rgba(19,194,194,.12)'
   },
   {
-    title: '最佳实践',
-    content: '良好的工程实践助你持续产出高质量代码',
+    title: '权限管理',
+    content: '灵活的角色权限体系，精细化访问控制',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/pbmKMSFpLurLALLNliUQ.svg',
-    color: '#FA8C16',
+    color: '#fa8c16',
     shadowColor: 'rgba(250,140,22,.12)'
   },
   {
-    title: 'UI 测试',
-    content: '自动化测试保障前端产品质量',
+    title: '响应式设计',
+    content: '完美适配桌面与移动端，随时随地考试',
     src: 'https://gw.alipayobjects.com/zos/rmsportal/RpJIQitGbSCHwLMimybX.svg',
-    color: '#1890FF',
-    shadowColor: 'rgba(24,144,255,.12)'
+    color: '#52c41a',
+    shadowColor: 'rgba(82,196,26,.12)'
   }
 ]
 

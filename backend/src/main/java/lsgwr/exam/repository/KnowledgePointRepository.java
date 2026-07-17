@@ -9,4 +9,6 @@ public interface KnowledgePointRepository extends JpaRepository<KnowledgePoint, 
     List<KnowledgePoint> findByCategoryIdOrderBySortOrder(Integer categoryId);
     List<KnowledgePoint> findByModuleOrderBySortOrder(String module);
     List<KnowledgePoint> findByCategoryIdAndModuleOrderBySortOrder(Integer categoryId, String module);
+    List<KnowledgePoint> findByTitleContaining(String keyword);
+    List<KnowledgePoint> findByTitleContainingOrContentContaining(String title, String content);
 }

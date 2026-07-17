@@ -6,8 +6,7 @@
       <a href="mailto:liangshanguang2@gmail.com">联系我</a>
     </div>
     <div class="copyright">
-      Copyright
-      <a-icon type="copyright" /> 2020 <span>Liang Shan Guang</span>
+      Copyright <a-icon type="copyright" /> 2020-2026 <span>Liang Shan Guang</span>
     </div>
   </div>
 </template>
@@ -23,28 +22,15 @@ export default {
 
 <style lang="less" scoped>
 .footer {
-  padding: 0 16px;
-  margin: 24px 0 24px;
-  text-align: center;
-
-  .links {
-    margin-bottom: 8px;
-
-    a {
-      color: rgba(0, 0, 0, 0.45);
-
-      &:hover {
-        color: rgba(0, 0, 0, 0.65);
-      }
-
-      &:not(:last-child) {
-        margin-right: 40px;
-      }
+  padding: 0 16px; margin: 24px 0; text-align: center;
+  .links { margin-bottom: 8px;
+    a { color: var(--text-secondary, #64748b); transition: all 0.3s ease;
+      &:hover { color: var(--primary, #6366f1); }
+      &:not(:last-child) { margin-right: 40px; }
     }
   }
-  .copyright {
-    color: rgba(0, 0, 0, 0.45);
-    font-size: 14px;
+  .copyright { color: var(--text-tertiary, #94a3b8); font-size: 14px;
+    span { font-weight: 500; }
   }
 }
 </style>

@@ -11,6 +11,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import org.hibernate.annotations.DynamicUpdate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import java.util.Date;
@@ -30,6 +31,24 @@ public class Question {
     private String questionDescription;
     private String questionOptionIds;
     private String questionAnswerOptionIds;
+
+    @Column(columnDefinition = "TEXT")
+    private String analysis;
+
+    @Column(columnDefinition = "TEXT")
+    private String keyPoints;
+
+    @Column(columnDefinition = "TEXT")
+    private String easyMistakes;
+
+    @Column(columnDefinition = "TEXT")
+    private String solutionIdea;
+
+    /**
+     * 难度等级：1-简单 2-中等 3-困难
+     */
+    private Integer difficulty;
+
     /**
      * 创建时间, 设计表时设置了自动插入当前时间，无需在Java代码中设置了
      */

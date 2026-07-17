@@ -156,26 +156,18 @@ export default {
 <style lang="less">
 @import url('../components/global.less');
 
-/*
- * The following styles are auto-applied to elements with
- * transition="page-transition" when their visibility is toggled
- * by Vue.js.
- *
- * You can easily play with the page transition by editing
- * these styles.
- */
+.page-transition-enter-active,
+.page-transition-leave-active {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 .page-transition-enter {
   opacity: 0;
+  transform: translateY(12px);
 }
 
 .page-transition-leave-active {
   opacity: 0;
-}
-
-.page-transition-enter .page-transition-container,
-.page-transition-leave-active .page-transition-container {
-  -webkit-transform: scale(1.1);
-  transform: scale(1.1);
+  transform: translateY(-12px);
 }
 </style>

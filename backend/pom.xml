@@ -13,7 +13,6 @@
     <version>0.0.1-SNAPSHOT</version>
     <name>exam</name>
     <description>基于SpringBoot的在线考试系统</description>
-
     <properties>
         <java.version>1.8</java.version>
     </properties>

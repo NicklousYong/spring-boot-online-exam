@@ -177,6 +177,262 @@ export const asyncRouterMap = [
           }
         ]
       },
+      {
+        path: '/wrong',
+        name: 'wrong',
+        redirect: '/list/wrong',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '错题本', keepAlive: true, icon: 'book', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/wrong',
+            name: 'WrongQuestion',
+            component: () => import('../views/list/WrongQuestion'),
+            meta: { title: '错题本', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/statistics',
+        name: 'statistics',
+        redirect: '/list/statistics',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '学习进度', keepAlive: true, icon: 'line-chart', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/statistics',
+            name: 'LearningStatistics',
+            component: () => import('../views/list/LearningStatistics'),
+            meta: { title: '学习进度', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/exam-record',
+        name: 'exam-record',
+        redirect: '/list/exam-record',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '考试记录', keepAlive: true, icon: 'file-done', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/exam-record',
+            name: 'ExamRecordPage',
+            component: () => import('../views/list/ExamRecordPage'),
+            meta: { title: '考试记录', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/recommend',
+        name: 'recommend',
+        redirect: '/list/recommend',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '智能推荐', keepAlive: true, icon: 'bulb', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/recommend',
+            name: 'RecommendPage',
+            component: () => import('../views/list/RecommendPage'),
+            meta: { title: '智能推荐', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/favorite',
+        name: 'favorite',
+        redirect: '/list/favorite',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '收藏题目', keepAlive: true, icon: 'star', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/favorite',
+            name: 'FavoritePage',
+            component: () => import('../views/list/FavoritePage'),
+            meta: { title: '收藏题目', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/note',
+        name: 'note',
+        redirect: '/list/note',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '学习笔记', keepAlive: true, icon: 'file-text', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/note',
+            name: 'NotePage',
+            component: () => import('../views/list/NotePage'),
+            meta: { title: '学习笔记', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/difficulty',
+        name: 'difficulty',
+        redirect: '/list/difficulty',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '难度分级', keepAlive: true, icon: 'bars', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/difficulty',
+            name: 'DifficultyPage',
+            component: () => import('../views/list/DifficultyPage'),
+            meta: { title: '难度分级', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/checkin',
+        name: 'checkin',
+        redirect: '/list/checkin',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '每日打卡', keepAlive: true, icon: 'calendar', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/checkin',
+            name: 'CheckInPage',
+            component: () => import('../views/list/CheckInPage'),
+            meta: { title: '每日打卡', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/mastery',
+        name: 'mastery',
+        redirect: '/list/mastery',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '知识点掌握度', keepAlive: true, icon: 'radar-chart', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/mastery',
+            name: 'MasteryPage',
+            component: () => import('../views/list/MasteryPage'),
+            meta: { title: '知识点掌握度', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/search',
+        name: 'search',
+        redirect: '/list/search',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '搜索', keepAlive: true, icon: 'search', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/search',
+            name: 'SearchPage',
+            component: () => import('../views/list/SearchPage'),
+            meta: { title: '搜索', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/plan',
+        name: 'plan',
+        redirect: '/list/plan',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '学习计划', keepAlive: true, icon: 'calendar', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/plan',
+            name: 'PlanPage',
+            component: () => import('../views/list/PlanPage'),
+            meta: { title: '学习计划', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/rank',
+        name: 'rank',
+        redirect: '/list/rank',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '模考排行', keepAlive: true, icon: 'trophy', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/rank',
+            name: 'RankPage',
+            component: () => import('../views/list/RankPage'),
+            meta: { title: '模考排行', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/import',
+        name: 'import',
+        redirect: '/list/import',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '批量导入', keepAlive: true, icon: 'upload', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/import',
+            name: 'ImportPage',
+            component: () => import('../views/list/ImportPage'),
+            meta: { title: '批量导入', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/export',
+        name: 'export',
+        redirect: '/list/export',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '导出功能', keepAlive: true, icon: 'download', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/export',
+            name: 'ExportPage',
+            component: () => import('../views/list/ExportPage'),
+            meta: { title: '导出功能', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/ai-enhance',
+        name: 'aiEnhance',
+        redirect: '/list/ai-enhance',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: 'AI增强', keepAlive: true, icon: 'robot', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/ai-enhance',
+            name: 'AIEnhancePage',
+            component: () => import('../views/list/AIEnhancePage'),
+            meta: { title: 'AI增强', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
+      {
+        path: '/settings',
+        name: 'settings',
+        redirect: '/list/settings',
+        component: PageView,
+        hideChildrenInMenu: true,
+        meta: { title: '系统设置', keepAlive: true, icon: 'setting', permission: ['dashboard'] },
+        children: [
+          {
+            path: '/list/settings',
+            name: 'SettingsPage',
+            component: () => import('../views/list/SettingsPage'),
+            meta: { title: '系统设置', keepAlive: true, permission: ['dashboard'] }
+          }
+        ]
+      },
       // account
       {
         path: '/account',

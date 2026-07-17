@@ -1,58 +1,116 @@
 package lsgwr.exam.controller;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import lsgwr.exam.entity.Exam;
+import lsgwr.exam.entity.Question;
+import lsgwr.exam.entity.WrongQuestion;
+import lsgwr.exam.repository.QuestionRepository;
 import lsgwr.exam.service.WrongQuestionService;
-import lsgwr.exam.vo.QuestionVo;
 import lsgwr.exam.vo.ResultVO;
 import org.springframework.web.bind.annotation.*;
 
-import javax.servlet.http.HttpServletRequest;
+import javax.annotation.Resource;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @RestController
-@Api(tags = "Wrong Question APIs")
-@RequestMapping("/api/wrong-question")
+@RequestMapping("/api/wrong")
 public class WrongQuestionController {
 
-    private final WrongQuestionService wrongQuestionService;
+    @Resource
+    private WrongQuestionService wrongQuestionService;
 
-    public WrongQuestionController(WrongQuestionService wrongQuestionService) {
-        this.wrongQuestionService = wrongQuestionService;
-    }
+    @Resource
+    private QuestionRepository questionRepository;
 
     @GetMapping("/list")
-    @ApiOperation("获取当前用户的错题列表")
-    ResultVO<List<QuestionVo>> getWrongQuestions(
-            @RequestParam(required = false) Integer categoryId,
-            HttpServletRequest request) {
+    ResultVO<List<Map<String, Object>>> getList(@RequestParam String userId) {
         try {
-            String userId = (String) request.getAttribute("user_id");
-            List<QuestionVo> list = wrongQuestionService.getWrongQuestions(userId, categoryId);
-            return new ResultVO<>(0, "获取成功", list);
+            List<WrongQuestion> wrongQuestions = wrongQuestionService.findByUserId(userId);
+            List<Map<String, Object>> result = new ArrayList<>();
+            for (WrongQuestion wq : wrongQuestions) {
+                String questionIdStr = String.valueOf(wq.getQuestionId());
+                Question question = questionRepository.findById(questionIdStr).orElse(null);
+                Map<String, Object> item = new HashMap<>();
+                item.put("wrongId", wq.getId());
+                item.put("questionId", wq.getQuestionId());
+                item.put("wrongCount", wq.getWrongCount());
+                item.put("lastWrongTime", wq.getLastWrongTime());
+                item.put("masteryLevel", wq.getMasteryLevel());
+                item.put("note", wq.getNote());
+                if (question != null) {
+                    item.put("questionContent", question.getQuestionDescription());
+                    item.put("questionType", question.getQuestionTypeId());
+                    item.put("categoryId", question.getQuestionCategoryId());
+                    item.put("answer", question.getQuestionAnswerOptionIds());
+                }
+                result.add(item);
+            }
+            return new ResultVO<>(0, "获取成功", result);
         } catch (Exception e) {
             e.printStackTrace();
             return new ResultVO<>(-1, "获取失败", null);
         }
     }
 
-    @PostMapping("/generate-exam")
-    @ApiOperation("根据错题生成试卷")
-    ResultVO<Exam> generateWrongExam(
-            @RequestBody Map<String, Object> params,
-            HttpServletRequest request) {
+    @GetMapping("/list-by-mastery")
+    ResultVO<List<Map<String, Object>>> getListByMastery(@RequestParam String userId, @RequestParam Integer masteryLevel) {
         try {
-            String userId = (String) request.getAttribute("user_id");
-            Integer categoryId = params.get("categoryId") != null ? Integer.valueOf(params.get("categoryId").toString()) : null;
-            Integer questionCount = params.get("questionCount") != null ? Integer.valueOf(params.get("questionCount").toString()) : null;
-            String examName = params.get("examName") != null ? params.get("examName").toString() : null;
-            Exam exam = wrongQuestionService.generateWrongExam(userId, categoryId, questionCount, examName);
-            return new ResultVO<>(0, "生成成功", exam);
+            List<WrongQuestion> wrongQuestions = wrongQuestionService.findByUserIdAndMasteryLevel(userId, masteryLevel);
+            List<Map<String, Object>> result = new ArrayList<>();
+            for (WrongQuestion wq : wrongQuestions) {
+                String questionIdStr = String.valueOf(wq.getQuestionId());
+                Question question = questionRepository.findById(questionIdStr).orElse(null);
+                Map<String, Object> item = new HashMap<>();
+                item.put("wrongId", wq.getId());
+                item.put("questionId", wq.getQuestionId());
+                item.put("wrongCount", wq.getWrongCount());
+                item.put("masteryLevel", wq.getMasteryLevel());
+                if (question != null) {
+                    item.put("questionContent", question.getQuestionDescription());
+                }
+                result.add(item);
+            }
+            return new ResultVO<>(0, "获取成功", result);
         } catch (Exception e) {
             e.printStackTrace();
-            return new ResultVO<>(-1, "生成失败：" + e.getMessage(), null);
+            return new ResultVO<>(-1, "获取失败", null);
+        }
+    }
+
+    @PostMapping("/add")
+    ResultVO<WrongQuestion> add(@RequestBody Map<String, Object> params) {
+        try {
+            String userId = (String) params.get("userId");
+            Integer questionId = ((Number) params.get("questionId")).intValue();
+            WrongQuestion result = wrongQuestionService.addOrUpdate(userId, questionId);
+            return new ResultVO<>(0, "添加成功", result);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResultVO<>(-1, "添加失败", null);
+        }
+    }
+
+    @PutMapping("/mastery/{id}")
+    ResultVO<Void> updateMastery(@PathVariable Integer id, @RequestBody Map<String, Object> params) {
+        try {
+            Integer masteryLevel = ((Number) params.get("masteryLevel")).intValue();
+            wrongQuestionService.updateMasteryLevel(id, masteryLevel);
+            return new ResultVO<>(0, "更新成功", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResultVO<>(-1, "更新失败", null);
+        }
+    }
+
+    @DeleteMapping("/remove")
+    ResultVO<Void> remove(@RequestParam String userId, @RequestParam Integer questionId) {
+        try {
+            wrongQuestionService.remove(userId, questionId);
+            return new ResultVO<>(0, "移除成功", null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResultVO<>(-1, "移除失败", null);
         }
     }
 }
